@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experiência Visual Interativa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/experiencia-interativa.css" />
+  </head>
+  <body>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="scene" data-parallax-root>
+      <nav class="nav-dots" data-depth="0.1">
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+      </nav>
+
+      <section class="hero" data-depth="0.2">
+        <div class="halo halo-1"></div>
+        <div class="halo halo-2"></div>
+        <div class="halo halo-3"></div>
+        <div class="hero-core"></div>
+        <div class="hero-orb hero-orb--left"></div>
+        <div class="hero-orb hero-orb--right"></div>
+      </section>
+
+      <section class="card-grid" data-depth="0.35">
+        <div class="card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-geometry"></div>
+        </div>
+        <div class="card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-geometry"></div>
+        </div>
+        <div class="card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-geometry"></div>
+        </div>
+        <div class="card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-geometry"></div>
+        </div>
+        <div class="card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-geometry"></div>
+        </div>
+        <div class="card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-geometry"></div>
+        </div>
+      </section>
+
+      <section class="wave-grid" data-depth="0.5">
+        <div class="wave-cell" style="--delay: 0"></div>
+        <div class="wave-cell" style="--delay: 1"></div>
+        <div class="wave-cell" style="--delay: 2"></div>
+        <div class="wave-cell" style="--delay: 3"></div>
+        <div class="wave-cell" style="--delay: 4"></div>
+        <div class="wave-cell" style="--delay: 5"></div>
+        <div class="wave-cell" style="--delay: 6"></div>
+        <div class="wave-cell" style="--delay: 7"></div>
+        <div class="wave-cell" style="--delay: 8"></div>
+      </section>
+
+      <footer class="footer-rings" data-depth="0.65">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="ring ring-4"></div>
+      </footer>
+    </div>
+
+    <script src="js/experiencia-interativa.js" defer></script>
+  </body>
+</html>
