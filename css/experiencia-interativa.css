@@ -1,0 +1,457 @@
+:root {
+  --bg-color: #05060f;
+  --accent-1: #7c3aed;
+  --accent-2: #22d3ee;
+  --accent-3: #f472b6;
+  --accent-4: #fde68a;
+  --grid-color: rgba(255, 255, 255, 0.08);
+  --card-glow: rgba(124, 58, 237, 0.85);
+  --particle: rgba(255, 255, 255, 0.3);
+  --shadow-color: rgba(5, 6, 15, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.22), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(34, 211, 238, 0.22), transparent 45%),
+    radial-gradient(circle at 30% 80%, rgba(244, 114, 182, 0.18), transparent 40%), var(--bg-color);
+  color: #f5f5ff;
+  overflow: hidden;
+}
+
+canvas#particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 4rem);
+  z-index: 1;
+}
+
+.nav-dots {
+  position: absolute;
+  top: clamp(1.5rem, 5vh, 4rem);
+  display: flex;
+  gap: clamp(1rem, 2vw, 2.5rem);
+}
+
+.nav-dots .dot {
+  width: clamp(0.9rem, 1.2vw, 1.4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(124, 58, 237, 0.5));
+  box-shadow: 0 0 16px rgba(124, 58, 237, 0.45), 0 0 40px rgba(34, 211, 238, 0.35);
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.nav-dots .dot::after {
+  content: "";
+  position: absolute;
+  inset: -0.4rem;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.nav-dots .dot:hover,
+.nav-dots .dot:focus-visible {
+  transform: scale(1.35);
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.75), 0 0 60px rgba(34, 211, 238, 0.55);
+}
+
+.nav-dots .dot:hover::after,
+.nav-dots .dot:focus-visible::after {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(60vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 35% 65% 70% 30% / 45% 35% 65% 55%;
+  background: linear-gradient(145deg, rgba(124, 58, 237, 0.55), rgba(34, 211, 238, 0.35));
+  filter: drop-shadow(0 40px 60px rgba(5, 6, 15, 0.55));
+  animation: heroMorph 14s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border-radius: inherit;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.65), transparent 70%);
+  filter: blur(50px);
+  opacity: 0.65;
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.halo {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  mix-blend-mode: screen;
+  animation: haloSpin 18s linear infinite;
+}
+
+.halo-1 {
+  width: 75%;
+  aspect-ratio: 1;
+}
+
+.halo-2 {
+  width: 55%;
+  aspect-ratio: 1;
+  animation-direction: reverse;
+}
+
+.halo-3 {
+  width: 40%;
+  aspect-ratio: 1;
+  animation-duration: 12s;
+}
+
+.hero-core {
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, rgba(34, 211, 238, 0.6) 55%, rgba(124, 58, 237, 0.3));
+  box-shadow: 0 0 50px rgba(124, 58, 237, 0.6), inset 0 0 40px rgba(34, 211, 238, 0.3);
+  animation: float 9s ease-in-out infinite;
+}
+
+.hero-orb {
+  position: absolute;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(140deg, rgba(253, 230, 138, 0.9), rgba(244, 114, 182, 0.65));
+  box-shadow: 0 0 60px rgba(244, 114, 182, 0.45);
+  mix-blend-mode: screen;
+  animation: orbFloat 10s ease-in-out infinite;
+}
+
+.hero-orb--left {
+  top: 12%;
+  left: -10%;
+}
+
+.hero-orb--right {
+  bottom: 8%;
+  right: -12%;
+  animation-delay: -5s;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: clamp(1.5rem, 2vw, 2.8rem);
+  width: min(85vw, 900px);
+  perspective: 1200px;
+}
+
+.card {
+  position: relative;
+  height: clamp(180px, 22vw, 240px);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease, border-color 0.6s ease;
+  box-shadow: 0 25px 45px rgba(5, 6, 15, 0.45);
+  --glow-x: 50%;
+  --glow-y: 50%;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -80% -30% 20% -40%;
+  background: conic-gradient(from 120deg, rgba(124, 58, 237, 0.9), rgba(34, 211, 238, 0.2), rgba(244, 114, 182, 0.9));
+  transform: rotate(25deg);
+  filter: blur(30px);
+  opacity: 0.65;
+  transition: opacity 0.5s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(253, 230, 138, 0.65),
+    rgba(124, 58, 237, 0) 55%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: screen;
+}
+
+.card:hover {
+  border-color: rgba(253, 230, 138, 0.8);
+}
+
+.card:hover::after {
+  opacity: 0.85;
+}
+
+.card-glow {
+  position: absolute;
+  inset: 15%;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.65), transparent 70%);
+  opacity: 0.75;
+  filter: blur(20px);
+  mix-blend-mode: screen;
+  animation: rotateGlow 14s linear infinite;
+}
+
+.card-geometry {
+  position: absolute;
+  inset: 20%;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.6), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 10px);
+  animation: geometryPulse 9s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+.wave-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(80px, 1fr));
+  gap: clamp(1.2rem, 1.5vw, 2rem);
+  width: min(60vw, 420px);
+  justify-items: center;
+}
+
+.wave-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(124, 58, 237, 0.35));
+  position: relative;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: wave 4.5s ease-in-out infinite;
+  animation-delay: calc(var(--delay) * 0.18s);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 20px 40px rgba(5, 6, 15, 0.4);
+}
+
+.wave-cell::before,
+.wave-cell::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.6), transparent 70%);
+  filter: blur(25px);
+  opacity: 0.6;
+  animation: rotateGlow 16s linear infinite;
+}
+
+.wave-cell::after {
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.7), transparent 70%);
+  animation-duration: 10s;
+  animation-direction: reverse;
+}
+
+.footer-rings {
+  position: absolute;
+  bottom: clamp(1.5rem, 6vh, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.ring {
+  width: clamp(2.5rem, 3vw, 3.75rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+  animation: float 10s ease-in-out infinite;
+  animation-delay: calc(var(--ring) * -1.2s);
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 25%;
+  border-radius: inherit;
+  background: conic-gradient(from 120deg, rgba(124, 58, 237, 0.7), rgba(34, 211, 238, 0.25), rgba(244, 114, 182, 0.7));
+  filter: blur(18px);
+  animation: rotateGlow 12s linear infinite;
+}
+
+.ring-1 {
+  --ring: 0;
+}
+
+.ring-2 {
+  --ring: 1;
+  animation-duration: 8s;
+}
+
+.ring-3 {
+  --ring: 2;
+  animation-duration: 12s;
+}
+
+.ring-4 {
+  --ring: 3;
+  animation-duration: 9s;
+}
+
+@keyframes heroMorph {
+  0%,
+  100% {
+    border-radius: 35% 65% 70% 30% / 45% 35% 65% 55%;
+    transform: rotate3d(0.2, 0.1, 0.1, 0deg) scale(1);
+  }
+  50% {
+    border-radius: 45% 55% 60% 40% / 40% 45% 55% 60%;
+    transform: rotate3d(0.2, 0.1, 0.1, 10deg) scale(1.03);
+  }
+}
+
+@keyframes haloSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, -8px, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -20px, 0) scale(1.1);
+  }
+}
+
+@keyframes rotateGlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes geometryPulse {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.05);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    width: min(70vw, 400px);
+  }
+
+  .nav-dots {
+    top: clamp(1.2rem, 4vh, 3rem);
+  }
+
+  .card-grid {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .scene {
+    padding-bottom: 6rem;
+  }
+
+  .nav-dots {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .wave-grid {
+    width: min(90vw, 400px);
+  }
+}
